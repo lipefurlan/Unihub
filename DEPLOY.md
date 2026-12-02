@@ -37,7 +37,7 @@ Pronto. Compartilhe com os orientadores:
 
 | URL | Login de teste |
 |---|---|
-| `https://app.felipefurlan.com.br` | `joao.silva@dac.unicamp.br` / `senha123` (ou "Cadastre-se") |
+| `https://app.felipefurlan.com.br` | `felipe.furlan@facamp.edu.br` / `senha123` (ou "Cadastre-se") |
 | `https://painel.felipefurlan.com.br` | academia: `contato@campusfit.com.br` / `academia123` · admin: `admin@unihub.com.br` / `admin123` |
 
 No celular: abrir a URL no navegador → menu **Compartilhar → Adicionar à Tela de Início** = vira um "app" com ícone.

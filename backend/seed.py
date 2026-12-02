@@ -27,7 +27,7 @@ random.seed(42)  # seed fixo: dados reproduzíveis entre execuções
 TODAY = date.today()
 
 STUDENT_PASSWORD = "senha123"
-DEMO_STUDENT_EMAIL = "joao.silva@dac.unicamp.br"
+DEMO_STUDENT_EMAIL = "felipe.furlan@facamp.edu.br"
 GYM_PASSWORD = "academia123"
 ADMIN_PASSWORD = "admin123"
 IES_EMAIL = "programa@facamp.edu.br"  # login da FACAMP no portal da IES
@@ -103,11 +103,11 @@ GYMS = [
 ]
 
 # ---------------------------------------------------------------------------
-# Estudantes — universidades da região; João Silva é a credencial de demo
+# Estudantes — universidades da região; Felipe Furlan (FACAMP) é a credencial de demo
 # ---------------------------------------------------------------------------
 STUDENTS = [
     # (nome, email, universidade, tier do plano, cidade, curso) — todos no plano único
-    ("João Silva", "joao.silva@dac.unicamp.br", "Unicamp", 1, "campinas", "Engenharia"),
+    ("Felipe Furlan", "felipe.furlan@facamp.edu.br", "FACAMP", 1, "campinas", "Engenharia"),
     ("Mariana Costa", "mariana.costa@puccampinas.edu.br", "PUC-Campinas", 1, "campinas", "Direito"),
     ("Pedro Almeida", "pedro.almeida@dac.unicamp.br", "Unicamp", 1, "campinas", "Ciência da Computação"),
     ("Ana Beatriz Rocha", "ana.rocha@facamp.edu.br", "FACAMP", 1, "campinas", "Administração"),
@@ -228,7 +228,8 @@ def main() -> None:
                 checkin_payout_amount=Decimal(payout),
                 capacity=capacity,
                 opening_hours=hours,
-                photo_url=f"https://picsum.photos/seed/unihub-gym-{i}/640/360",
+                # Sem URL: o app mostra uma foto de academia embutida, escolhida pela modalidade
+                photo_url=None,
             )
             gym.seed_city = city  # atributo auxiliar do seed (não persiste)
             db.add(gym)
@@ -247,7 +248,8 @@ def main() -> None:
                 password_hash=student_password_hash,
                 university=ies.name if ies else university,
                 university_id=ies.id if ies else None,
-                photo_url=f"https://i.pravatar.cc/300?img={i + 10}",
+                # A conta de demo usa as iniciais (foto aleatória com o nome do Felipe ficaria estranha)
+                photo_url=None if email == DEMO_STUDENT_EMAIL else f"https://i.pravatar.cc/300?img={i + 10}",
                 status="active",
                 course=course,
                 # Demo: alunos já confirmados (pessoal = institucional)
@@ -295,11 +297,11 @@ def main() -> None:
             student.favorite_gyms = list(favorites)
 
             if student.email == DEMO_STUDENT_EMAIL:
-                # Demo: João é de Americana (cidade natal) e estuda em Campinas;
+                # Demo: Felipe é de Americana (cidade natal) e estuda em Campinas;
                 # meta de 2 treinos por semana para a sequência aparecer
                 student.home_city = "Americana"
                 student.weekly_goal = 2
-                # João chega à demo com 9 visitas pagas no mês: o próximo
+                # Felipe chega à demo com 9 visitas pagas no mês: o próximo
                 # check-in é o 10º (pago) e o seguinte já passa do teto.
                 for d in random.sample(range(32, 60), k=8):
                     ts = datetime.combine(TODAY - timedelta(days=d), datetime.min.time()).replace(
@@ -346,7 +348,7 @@ def main() -> None:
                     # Visitas antigas já passaram pela recepção
                     validated_at=ts + timedelta(minutes=random.randint(1, 5)),
                     # ~60% das visitas avaliadas, quase sempre bem; as visitas do
-                    # João desta semana ficam sem nota para a demo mostrar o "Avaliar"
+                    # Felipe desta semana ficam sem nota para a demo mostrar o "Avaliar"
                     rating=(
                         random.choices([5, 4, 3, 2], weights=[50, 35, 10, 5])[0]
                         if random.random() < 0.6 and ts < now - timedelta(days=3)
@@ -443,12 +445,12 @@ def main() -> None:
         print(f"  Check-ins:   {total_checkins}")
         print()
         print("Credenciais de teste:")
-        print(f"  Estudante (Unicamp): {DEMO_STUDENT_EMAIL} / {STUDENT_PASSWORD}")
+        print(f"  Estudante (FACAMP): {DEMO_STUDENT_EMAIL} / {STUDENT_PASSWORD}")
         print(f"  Academia (Campus Fit): contato@campusfit.com.br / {GYM_PASSWORD}")
         print(f"  Admin (Operação UniHub): admin@unihub.com.br / {ADMIN_PASSWORD}")
         print(f"  IES (FACAMP): {IES_EMAIL} / {IES_PASSWORD}")
         print()
-        print("Dica de demo: o João já tem 9 visitas pagas no mês. O 10º check-in é pago;")
+        print("Dica de demo: o Felipe já tem 9 visitas pagas no mês. O 10º check-in é pago;")
         print(f"a partir do 11º a academia vê a visita como não remunerada (teto de {settings.max_paid_checkins_per_month}).")
     finally:
         db.close()

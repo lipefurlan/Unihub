@@ -235,13 +235,7 @@ class GymCard extends StatelessWidget {
               child: SizedBox(
                 height: 104,
                 width: 156,
-                child: gym.photoUrl == null
-                    ? const _PhotoPlaceholder()
-                    : Image.network(
-                        gym.photoUrl!,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, _, _) => const _PhotoPlaceholder(),
-                      ),
+                child: GymPhoto(gym: gym),
               ),
             ),
             const SizedBox(height: UniHubSpacing.x2),
@@ -281,6 +275,67 @@ class GymCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Foto da academia. Sem foto própria (ou com a imagem aleatória antiga da
+/// demo), usa uma foto de academia embutida no app, escolhida pela modalidade.
+class GymPhoto extends StatelessWidget {
+  const GymPhoto({super.key, required this.gym, this.height});
+
+  final Gym gym;
+  final double? height;
+
+  @override
+  Widget build(BuildContext context) {
+    final url = gym.photoUrl;
+    final fallback = Image.asset(
+      fallbackGymPhoto(gym),
+      height: height,
+      width: double.infinity,
+      fit: BoxFit.cover,
+      errorBuilder: (_, _, _) => const _PhotoPlaceholder(),
+    );
+    if (url == null || url.contains('picsum.photos')) return fallback;
+    return Image.network(
+      url,
+      height: height,
+      width: double.infinity,
+      fit: BoxFit.cover,
+      errorBuilder: (_, _, _) => fallback,
+    );
+  }
+}
+
+/// Fotos reais do Unsplash em assets/gyms; créditos em assets/gyms/CREDITOS.md.
+const _gymPhotosBySpecialty = {
+  'pilates': ['assets/gyms/pilates-1.jpg', 'assets/gyms/pilates-2.jpg'],
+  'natação': ['assets/gyms/natacao-1.jpg'],
+  'spinning': ['assets/gyms/spinning-1.jpg'],
+  'crossfit': ['assets/gyms/crossfit-1.jpg', 'assets/gyms/crossfit-2.jpg'],
+};
+const _gymPhotosRunning = ['assets/gyms/corrida-1.jpg'];
+const _gymPhotosDefault = [
+  'assets/gyms/musculacao-1.jpg',
+  'assets/gyms/musculacao-2.jpg',
+  'assets/gyms/musculacao-3.jpg',
+];
+
+/// Modalidade de nicho (pilates, natação, spinning, crossfit) ganha a foto dela;
+/// se a principal for corrida, a pista; o resto fica com salão de musculação.
+/// O índice varia pelo id para academias vizinhas não repetirem a mesma foto.
+String fallbackGymPhoto(Gym gym) {
+  final modalities = gym.modalities.map((m) => m.toLowerCase()).toList();
+  var photos = _gymPhotosDefault;
+  for (final entry in _gymPhotosBySpecialty.entries) {
+    if (modalities.contains(entry.key)) {
+      photos = entry.value;
+      break;
+    }
+  }
+  if (identical(photos, _gymPhotosDefault) && modalities.isNotEmpty && modalities.first == 'corrida') {
+    photos = _gymPhotosRunning;
+  }
+  return photos[(gym.id + gym.id ~/ 4) % photos.length];
 }
 
 class _PhotoPlaceholder extends StatelessWidget {
