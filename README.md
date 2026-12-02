@@ -70,7 +70,7 @@ flutter run -d chrome
 
 | Role | Login | Password |
 |---|---|---|
-| Student (Unicamp) | `joao.silva@dac.unicamp.br` | `senha123` |
+| Student (FACAMP) | `felipe.furlan@facamp.edu.br` | `senha123` |
 | Gym (Campus Fit) | `contato@campusfit.com.br` | `academia123` |
 | UniHub operations (admin) | `admin@unihub.com.br` | `admin123` |
 | University portal (FACAMP) | `programa@facamp.edu.br` | `facamp123` |
@@ -80,7 +80,7 @@ All 24 students use the password `senha123` and all 10 gyms use `academia123` (e
 The login screens have one-click buttons for these demo accounts.
 
 **Suggested demo flow** (full script in Portuguese in [`ROTEIRO-DEMO.md`](./ROTEIRO-DEMO.md)):
-1. Log into the app as João → weekly goal and streak, favourite gyms, the plan (R$ 130, R$ 120 with Unicamp's subsidy).
+1. Log into the app as Felipe → weekly goal and streak, favourite gyms, the plan (R$ 130, R$ 120 with FACAMP's subsidy).
 2. Open a gym → favourite it and see its quietest hours. Check in → the success screen shows a QR and a 6-character entry code.
 3. Log into the panel as Campus Fit → **Validar entrada**, type the code → entry confirmed.
 4. Log in as the university (FACAMP) → adoption, usage and the monthly invoice, plus the student list.

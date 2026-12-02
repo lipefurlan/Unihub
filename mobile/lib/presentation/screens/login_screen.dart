@@ -7,7 +7,7 @@ import '../providers.dart';
 import '../widgets/common.dart';
 
 // Conta de demonstração do seed (aparece como atalho para a banca)
-const _demoEmail = 'joao.silva@dac.unicamp.br';
+const _demoEmail = 'felipe.furlan@facamp.edu.br';
 const _demoPassword = 'senha123';
 
 /// Envia o ID token do Google para a API e abre a sessão.
@@ -269,7 +269,7 @@ class _DemoBox extends StatelessWidget {
           const BrandLabel('Modo demonstração'),
           const SizedBox(height: UniHubSpacing.x1),
           Text(
-            'Entre como João Silva, aluno da Unicamp, para ver o app com dados de exemplo.',
+            'Entre como Felipe Furlan, aluno da FACAMP, para ver o app com dados de exemplo.',
             style: UniHubFonts.text(fontSize: 13, color: UniHubColors.textSecondary),
           ),
           const SizedBox(height: UniHubSpacing.x3),

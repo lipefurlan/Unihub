@@ -66,4 +66,4 @@
 
 Ver `README.md`. Resumo: backend (`alembic upgrade head` → `python seed.py` → `uvicorn app.main:app --port 8000`), depois `flutter run -d chrome` em `mobile/` e `web_admin/`.
 
-Credenciais: estudante `joao.silva@dac.unicamp.br` / `senha123` — academia `contato@campusfit.com.br` / `academia123`.
+Credenciais: estudante `felipe.furlan@facamp.edu.br` / `senha123` — academia `contato@campusfit.com.br` / `academia123`.
