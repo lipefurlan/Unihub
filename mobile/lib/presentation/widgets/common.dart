@@ -306,27 +306,36 @@ class GymPhoto extends StatelessWidget {
   }
 }
 
-/// Fotos livres (Wikimedia Commons) em assets/gyms; créditos em assets/gyms/CREDITOS.md.
-const _gymPhotosByModality = {
+/// Fotos reais do Unsplash em assets/gyms; créditos em assets/gyms/CREDITOS.md.
+const _gymPhotosBySpecialty = {
   'pilates': ['assets/gyms/pilates-1.jpg', 'assets/gyms/pilates-2.jpg'],
   'natação': ['assets/gyms/natacao-1.jpg'],
   'spinning': ['assets/gyms/spinning-1.jpg'],
   'crossfit': ['assets/gyms/crossfit-1.jpg', 'assets/gyms/crossfit-2.jpg'],
-  'corrida': ['assets/gyms/corrida-1.jpg'],
 };
+const _gymPhotosRunning = ['assets/gyms/corrida-1.jpg'];
 const _gymPhotosDefault = [
   'assets/gyms/musculacao-1.jpg',
   'assets/gyms/musculacao-2.jpg',
   'assets/gyms/musculacao-3.jpg',
 ];
 
+/// Modalidade de nicho (pilates, natação, spinning, crossfit) ganha a foto dela;
+/// se a principal for corrida, a pista; o resto fica com salão de musculação.
+/// O índice varia pelo id para academias vizinhas não repetirem a mesma foto.
 String fallbackGymPhoto(Gym gym) {
-  for (final entry in _gymPhotosByModality.entries) {
-    if (gym.modalities.any((m) => m.toLowerCase() == entry.key)) {
-      return entry.value[gym.id % entry.value.length];
+  final modalities = gym.modalities.map((m) => m.toLowerCase()).toList();
+  var photos = _gymPhotosDefault;
+  for (final entry in _gymPhotosBySpecialty.entries) {
+    if (modalities.contains(entry.key)) {
+      photos = entry.value;
+      break;
     }
   }
-  return _gymPhotosDefault[gym.id % _gymPhotosDefault.length];
+  if (identical(photos, _gymPhotosDefault) && modalities.isNotEmpty && modalities.first == 'corrida') {
+    photos = _gymPhotosRunning;
+  }
+  return photos[(gym.id + gym.id ~/ 4) % photos.length];
 }
 
 class _PhotoPlaceholder extends StatelessWidget {
