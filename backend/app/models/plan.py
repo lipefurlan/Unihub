@@ -10,7 +10,7 @@ class Plan(Base):
     __tablename__ = "plans"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    name: Mapped[str] = mapped_column(String(60))  # "Plano 1" … "Plano 7"
+    name: Mapped[str] = mapped_column(String(60))  # piloto: um plano só, "Plano UniHub"
     monthly_price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
     tier: Mapped[int] = mapped_column(Integer, unique=True, index=True)
     color: Mapped[str] = mapped_column(String(9))  # hex usado na UI (estilo tier Wellhub)

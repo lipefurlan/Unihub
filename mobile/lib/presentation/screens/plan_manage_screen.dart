@@ -119,7 +119,7 @@ class _PlanManageScreenState extends ConsumerState<PlanManageScreen> {
 
     final subscription = student?.subscription;
     return Scaffold(
-      appBar: AppBar(title: const Text('Planos')),
+      appBar: AppBar(title: Text(plansAsync.value?.length == 1 ? 'Meu plano' : 'Planos')),
       bottomNavigationBar: subscription == null
           ? null
           : SafeArea(
