@@ -68,3 +68,15 @@ def test_admin_generates_temporary_password():
 
     assert client.post("/auth/login", json={"email": "joao@dac.unicamp.br", "password": "senha123"}).status_code == 401
     _login("joao@dac.unicamp.br", temporary)
+
+
+def test_overview_has_engagement_insights():
+    _enable_facamp_portal()
+    _, headers = _login("programa@facamp.edu.br", "facamp123")
+    insights = client.get("/ies/me/overview", headers=headers).json()["insights"]
+    assert insights["window_days"] == 30
+    assert len(insights["weekly"]) == 12
+    assert len(insights["monthly"]) == 6
+    assert [w["label"] for w in insights["weekdays"]] == ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"]
+    assert [f["label"] for f in insights["frequency"]][0] == "Não treinou"
+    assert insights["student_price"] == insights["plan_price"] - 10
